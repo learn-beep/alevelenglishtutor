@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import tutors from '../../data/tutors.json';
 ---
@@ -8,13 +9,13 @@ import tutors from '../../data/tutors.json';
   {tutors.map((tutor) => <section class="tutor">
     <div class="tutor-head">
       {tutor.photo ? <img class="tutor-photo" src={tutor.photo} alt={tutor.name} width="160" height="160" /> : <div class="tutor-photo tutor-initial" aria-hidden="true">{tutor.name[0]}</div>}
-      <div><h2>{tutor.name}</h2><p class="muted">{tutor.title}</p></div>
+      <div><h2 class="h-ico"><Icon name="users" />{tutor.name}</h2><p class="muted">{tutor.title}</p></div>
     </div>
     {tutor.bio.map((p) => <p>{p}</p>)}
     <ul>{tutor.offers.map((o) => <li>{o}</li>)}</ul>
   </section>)}
-  <section class="tutor"><h2>What lessons cover</h2><ul><li>English Language: text analysis across the language levels, child language acquisition, language diversity and change, discourses, the opinion article and the NEA (Language in Action)</li><li>English Literature: your Shakespeare play and set texts, the love poetry anthology, unseen poetry and prose, the WW1 or Modern times paper and the NEA (Independent critical study)</li><li>Essay planning and timed writing, with answers marked against AQA's levels and bands</li><li>Other boards too: Edexcel, OCR and Eduqas English Language and English Literature</li></ul></section>
-  <h2>Fees and how it works</h2>
+  <section class="tutor"><h2 class="h-ico"><Icon name="book" />What lessons cover</h2><ul><li>English Language: text analysis across the language levels, child language acquisition, language diversity and change, discourses, the opinion article and the NEA (Language in Action)</li><li>English Literature: your Shakespeare play and set texts, the love poetry anthology, unseen poetry and prose, the WW1 or Modern times paper and the NEA (Independent critical study)</li><li>Essay planning and timed writing, with answers marked against AQA's levels and bands</li><li>Other boards too: Edexcel, OCR and Eduqas English Language and English Literature</li></ul></section>
+  <h2 class="h-ico"><Icon name="arrow" />Fees and how it works</h2>
   <ul>
     <li><strong>{tutors.length && tutors.every((t) => t.fee) ? tutors[0].fee : 'Fee on enquiry'}</strong>, online, one-to-one. The first lesson is a paid trial; if it isn't right for you there is no obligation to continue.</li>
     <li>No packages and nothing to buy in advance: you pay lesson by lesson.</li>

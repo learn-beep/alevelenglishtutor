@@ -1,4 +1,5 @@
 ---
+import { GROUP_ICON, SUBJ_ICON } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers, groupInfo, B, GROUPS } from '../lib/data';
 import tutors from '../data/tutors.json';
@@ -15,11 +16,11 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
   <h1>AQA A-level English, one question at a time</h1>
   <p>Every AQA A-level and AS English Language and English Literature A past paper since 2016, cut into questions and sorted by topic and set text, with the texts and extracts, the mark scheme and the examiner's comment one tap away. Free, no sign-up. Which subject do you take?</p>
   <div class="tiles board-pick">
-    <a class="tile-card" href="/language/"><Icon name="book" /><strong>English Language</strong><span>AQA A level 7702 and AS 7701: textual variations and representations, child language acquisition, language diversity and change, discourses, opinion-article writing</span></a>
-    <a class="tile-card" href="/literature/"><Icon name="book" /><strong>English Literature A</strong><span>AQA A level 7712 and AS 7711: Love through the ages (Shakespeare, the poetry anthology, prose, unseen poetry), WW1 and its aftermath, Modern times</span></a>
+    <a class="tile-card" href="/language/"><Icon name={SUBJ_ICON.language} /><strong>English Language</strong><span>AQA A level 7702 and AS 7701: textual variations and representations, child language acquisition, language diversity and change, discourses, opinion-article writing</span></a>
+    <a class="tile-card" href="/literature/"><Icon name={SUBJ_ICON.literature} /><strong>English Literature A</strong><span>AQA A level 7712 and AS 7711: Love through the ages (Shakespeare, the poetry anthology, prose, unseen poetry), WW1 and its aftermath, Modern times</span></a>
   </div>
   <p class="muted">Check your board: it is on the front of your past papers and your school's exam timetable. AQA English Language papers are coded 7702 (AS 7701) and AQA English Literature A papers 7712 (AS 7711). English Literature B (7717) is a different specification.</p>
-  <h2>Specialist English tutors</h2>
+  <h2 class="h-ico"><Icon name="users" />Specialist English tutors</h2>
   <p>Online one-to-one lessons with <a href="/tutors/">Isobel</a>, who currently teaches A-level English as Head of English Language and Literature at a top sixth-form college and is an AQA examiner. She knows what the examiners reward: precise analysis with the right terminology, a sustained argument, and context and other readings woven in rather than bolted on.</p>
   <div class="btn-row"><a class="btn" href="/tutors/"><Icon name="users" />Meet the tutors</a></div>
 </Base>
@@ -43,16 +44,16 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
     <a href="/mock/"><Icon name="timer" />Mock</a>
   </nav>
 
-  <label for="topic-search" class="muted">Find a topic</label>
+  <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder={B.searchHint} autocomplete="off" />
 
-  <h2 class="strand-head">Most-examined topics</h2>
+  <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} questions</span></a></li>)}
+    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.group] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} questions</span></a></li>)}
   </ul>
   <p><a href="/questions/">{`All ${allTopics.length} ${B.id === 'literature' ? 'set texts and question types' : 'topics'} in ${GROUPS.length} sections`}</a></p>
 
-  <h2>Everything on the site</h2>
+  <h2 class="h-ico"><Icon name="layers" />Everything on the site</h2>
   <div class="tiles">
     <a class="tile-card" href="/past-papers/"><Icon name="file" /><strong>Past papers</strong><span>Every {B.alCode} and {B.asCode} paper since {first} with a question-by-question table</span></a>
     <a class="tile-card" href="/practice/"><Icon name="target" /><strong>Practice</strong><span>Real questions one at a time, self-marked against the mark scheme and its levels</span></a>
