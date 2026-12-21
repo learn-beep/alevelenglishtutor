@@ -49,7 +49,7 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
 
   <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.group] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} questions</span></a></li>)}
+    {top.map((t) => <li class={`g-${groupInfo(t.group).badge}`}><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.group] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} questions</span></a></li>)}
   </ul>
   <p><a href="/questions/">{`All ${allTopics.length} ${B.id === 'literature' ? 'set texts and question types' : 'topics'} in ${GROUPS.length} sections`}</a></p>
 

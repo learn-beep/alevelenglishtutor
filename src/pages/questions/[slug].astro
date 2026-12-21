@@ -21,7 +21,7 @@ const short = topic.name.split(' (')[0];
 const plain = (s: string) => s.replace(/\[synoptic link \d\]/gi, '').trim();
 ---
 <Base title={`${short}: ${B.full} past-paper questions`} description={`Every ${B.short} A-level and AS ${B.subj} past-paper question on ${topic.name.charAt(0).toLowerCase() + topic.name.slice(1)} since ${B.since} (${current.length} questions), with the figures, mark schemes, examiner comments and every essay title set.`} context={`topic:${topic.slug}`}>
-  <div class="topic-head"><h1><Icon name={GROUP_ICON[topic.group] || 'book'} class="ico h1-ico" />{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
+  <div class="topic-head"><h1 class={`g-${gi.badge}`}><Icon name={GROUP_ICON[topic.group] || 'book'} class="ico h1-ico" />{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
   <div class="where">
     <dl>
       <dt>Part of</dt><dd>{topic.group}</dd>
